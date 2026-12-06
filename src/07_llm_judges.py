@@ -162,7 +162,15 @@ else:
     import torch
     if not torch.cuda.is_available():
         raise RuntimeError("GPU yok. Çalışma zamanı > Çalışma zamanı türünü değiştir > GPU seçin.")
+    for _ad in ("model", "tok"):                       # aynı oturumda yarıda kalmış önceki çalıştırmanın modeli GPU'da kalmasın
+        if _ad in globals():
+            del globals()[_ad]
+    gc.collect(); torch.cuda.empty_cache()
     gpu_gb = torch.cuda.get_device_properties(0).total_memory / 1e9
+    bos_gb = torch.cuda.mem_get_info()[0] / 1e9
+    if bos_gb < gpu_gb * 0.8:
+        raise RuntimeError(f"GPU belleğinin yalnız {bos_gb:.0f} GB'ı boş: önceki çalıştırmadan kalan bir model var. "
+                           "Çalışma zamanı > Oturumu yeniden başlat deyip bu hücreyi yeniden çalıştırın.")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "accelerate", "bitsandbytes"], check=True)
     import transformers
     from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
