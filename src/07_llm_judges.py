@@ -213,14 +213,19 @@ def onbellek_sil(ad):
 if not TEST and not (PROMETHEUS_8X7B and gpu_gb >= 70):
     onbellek_sil("prometheus-eval/prometheus-8x7b-v2.0")      # önceki denemeden kalan ~93 GB
 
-bitti = set()
+bitti, denendi = set(), set()
 if os.path.isfile(HAM):
-    bitti = {(d["hakem"], d["akis_id"], d["kosul"], d["olcut"]) for d in map(json.loads, open(HAM, encoding="utf-8"))}
+    for d in map(json.loads, open(HAM, encoding="utf-8")):
+        k = (d["hakem"], d["akis_id"], d["kosul"], d["olcut"])
+        (bitti if d["puan"] is not None else denendi).add(k)   # puanı okunamayanlar (çıktı kesilmiş) yeniden denenir
+    denendi -= bitti
 
 for ad in HAKEMLER:
     kalan = [g for g in GOREVLER if (ad, g["akis_id"], g["kosul"], g["olcut"]) not in bitti]
+    tekrar = any((ad, g["akis_id"], g["kosul"], g["olcut"]) in denendi for g in kalan)
+    maks = MAKS_YENI * 2 if tekrar and len(kalan) <= 40 else MAKS_YENI
     bicim = yukleme_bicimi(ad)
-    print(f"\n=== {ad} · {bicim} · kalan {len(kalan)}/{len(GOREVLER)}")
+    print(f"\n=== {ad} · {bicim} · kalan {len(kalan)}/{len(GOREVLER)}" + (f" (puanı okunamayan {len(kalan)} tanesi {maks} token ile yeniden)" if maks > MAKS_YENI else ""))
     if not kalan:
         continue
     if bicim is None:
@@ -246,7 +251,7 @@ for ad in HAKEMLER:
             girdi = tok([sohbet(tok, ad, g["user"]) for g in parti], return_tensors="pt", padding=True,
                         add_special_tokens=False).to(model.device)
             with torch.no_grad():
-                out = model.generate(**girdi, max_new_tokens=MAKS_YENI, do_sample=False, temperature=None,
+                out = model.generate(**girdi, max_new_tokens=maks, do_sample=False, temperature=None,
                                      top_p=None, top_k=None, pad_token_id=tok.pad_token_id)
             ciktilar = [tok.decode(o[girdi["input_ids"].shape[1]:], skip_special_tokens=True) for o in out]
         with open(HAM, "a", encoding="utf-8") as f:
