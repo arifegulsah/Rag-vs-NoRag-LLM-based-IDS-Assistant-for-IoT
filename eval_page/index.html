@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kör puanlama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm instrument for 60 careful judgements; nothing competes with the text being read.
+   IDEA: a reviewer's desk with a precision scale of 60 ticks — one per report — that fills as you work.
+   PICTURE: the 60-tick scale across the top, orange where scored; the current tick is the pointer.
+   COLOUR and TYPE: aluminium ground, black ink, one orange pointer; Geist + Geist Mono for values.
+   LAYOUT: scale band; alert card left (class, confidence, flow values); report right; rubric under the report. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1d1f22);--ink:light-dark(#111,#ececec);--mute:light-dark(#5c6066,#9aa0a6);--line:light-dark(#d3d5d9,#2e3136);--acc:#ff4f00;--acc-ink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px max(4vw,16px) 14px;border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(24px,3vw,34px);line-height:1.05;margin:0 0 4px;font-weight:600;text-wrap:balance}
+.top p{margin:0;color:var(--mute);font-size:15px;max-width:70ch}
+.scale{display:grid;grid-template-columns:repeat(60,minmax(0,1fr));gap:2px;margin-top:18px;height:38px;align-items:end}
+.tick{height:22px;border:0;padding:0;background:var(--line);border-radius:2px;cursor:pointer}
+.tick.done{background:var(--ink)}.tick.part{background:var(--mute)}
+.tick.cur{height:38px;background:var(--acc)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px;color:var(--mute);align-items:center}
+.meta b{color:var(--ink);font-weight:600}
+.save{margin-inline-start:auto}
+</style>
+<header class="top">
+  <h1>Kör puanlama: 60 rapor, 4 ölçüt</h1>
+  <p>Her rapor bir IDS uyarısının açıklaması. Hangi koşuldan (RAG'li/RAG'siz) geldiği gizli, sıra karışık ve kaynak atıfları silindi. Raporu akışın değerlerine bakarak okuyun ve her ölçüte 1–5 verin.</p>
+  <div class="scale" id="scale" aria-label="Raporlar"></div>
+  <div class="meta"><span><b id="nDone">0</b> / 60 tamamlandı</span><span id="pos" class="mono"></span><span class="save" id="save">Bağlanıyor…</span></div>
+</header>
+
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+.alert{position:sticky;top:12px;align-self:start}
+.alert .k{font-size:13px;color:var(--mute)}
+.cls{font-size:32px;font-weight:600;line-height:1.05;margin:2px 0 4px}
+.conf{font-size:14px;color:var(--mute);margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:4px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.na{font-size:13px;color:var(--mute);margin-top:10px}
+.na summary{cursor:pointer}
+.report{font-size:16px;max-width:72ch}
+.report h3{font-size:17px;margin:18px 0 6px;font-weight:600}
+.report h3:first-child{margin-top:0}
+.report p{margin:0 0 10px}
+@media(max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}.alert{position:static}}
+@media(max-width:600px){.scale{gap:1px}}
+</style>
+<main class="desk">
+  <aside class="card alert" id="alert"><div class="k">Yükleniyor…</div></aside>
+  <section>
+    <article class="card report" id="report"></article>
+
+<style>
+.rub{margin-top:16px}
+.crit{padding:14px 0;border-top:1px solid var(--line)}
+.crit:first-of-type{border-top:0;padding-top:0}
+.crit h4{margin:0 0 4px;font-size:16px;font-weight:600}
+.crit .q{margin:0 0 10px;font-size:14px;color:var(--mute);max-width:72ch}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer;font-weight:600;font-size:17px}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.crit.active .seg button{border-color:var(--mute)}
+.desc{font-size:13px;color:var(--mute);margin-top:6px;min-height:1.5em}
+textarea{width:100%;min-height:64px;font:16px/1.4 Geist,system-ui,sans-serif;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.nav button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.nav .primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+    <div class="card rub" id="rub"></div>
+    <div class="nav">
+      <button id="prev">← Önceki</button>
+      <button id="next" class="primary">Sonraki →</button>
+      <button id="todo">Sıradaki boş rapor</button>
+      <button id="copy">Puanları CSV olarak kopyala</button>
+    </div>
+    <div class="hint">Kısayollar: <span class="mono">1–5</span> seçili ölçüte puan verir ve sonrakine geçer · <span class="mono">←/→</span> raporlar arasında gezer.</div>
+    <div class="hint" id="msg" role="status"></div>
+  </section>
+</main>
+
+<script>
+{
+const NAMES={R1_attack:"1 · Saldırı açıklaması",R2_grounding:"2 · Akış değerlerine dayanma",R3_specificity:"3 · Bu akışa özgülük",R4_actionability:"4 · Önerilerin uygulanabilirliği"};
+let ITEMS=[],RUB={},KEYS=[],cur=0,act=0,scores={},db=null,ready=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS="toniot-puan-v1";
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){return {}}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(scores))}catch(e){}}
+const isDone=id=>KEYS.every(k=>scores[id]&&scores[id][k]);
+const isPart=id=>KEYS.some(k=>scores[id]&&scores[id][k]);
+
+function md(t){
+  return t.split(/\n{2,}/).map(b=>{
+    const lines=b.split("\n");
+    const h=lines[0].match(/^([123])\. (.+)$/);
+    let out="";
+    if(h){out+=`<h3>${esc(lines[0])}</h3>`;lines.shift()}
+    if(lines.length)out+=`<p>${lines.map(l=>esc(l).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")).join("<br>")}</p>`;
+    return out}).join("");
+}
+function drawScale(){
+  $("scale").innerHTML=ITEMS.map((it,i)=>`<button class="tick${i===cur?" cur":""}${isDone(it.id)?" done":isPart(it.id)?" part":""}" data-i="${i}" aria-label="${esc(it.id)}${isDone(it.id)?" tamamlandı":""}"></button>`).join("");
+  $("nDone").textContent=ITEMS.filter(it=>isDone(it.id)).length;
+  $("pos").textContent=`${ITEMS[cur].id} · ${cur+1}/60`;
+}
+function drawItem(){
+  const it=ITEMS[cur];
+  $("alert").innerHTML=`<div class="k">Tahmin edilen sınıf</div><div class="cls">${esc(it.cls)}</div><div class="conf mono">güven ${esc(it.conf.toFixed(2))}</div>
+   <div class="k">Akışın değerleri</div><table>${it.feats.map(([f,v])=>`<tr><td class="mono">${esc(f)}</td><td class="mono">${esc(v)}</td></tr>`).join("")}</table>
+   <details class="na"><summary>Uygulanamaz ('-'): ${it.na.length} öznitelik</summary><p class="mono">${it.na.map(esc).join(", ")}</p></details>`;
+  $("report").innerHTML=md(it.text);
+  drawRub(); drawScale();
+}
+function drawRub(){
+  const s=scores[ITEMS[cur].id]||{};
+  $("rub").innerHTML=KEYS.map((k,j)=>`<div class="crit${j===act?" active":""}" data-k="${k}">
+     <h4>${esc(NAMES[k]||k)}</h4><p class="q">${esc(RUB[k].criteria)}</p>
+     <div class="seg" role="group" aria-label="${esc(NAMES[k]||k)}">${[1,2,3,4,5].map(n=>`<button data-k="${k}" data-n="${n}" aria-pressed="${s[k]===n}" title="${esc(RUB[k]["score"+n+"_description"])}">${n}</button>`).join("")}</div>
+     <div class="desc">${s[k]?esc(RUB[k]["score"+s[k]+"_description"]):""}</div></div>`).join("")+
+   `<div class="crit"><h4>Not (isteğe bağlı)</h4><textarea id="note" placeholder="Örn. yanlış yorumlanan bir değer, eksik önlem…">${esc(s.not||"")}</textarea></div>`;
+}
+let pending={},busy={};
+async function persist(id){
+  saveLocal();
+  if(!db){$("save").textContent="Bu tarayıcıda kaydedildi";return}
+  if(busy[id]){pending[id]=true;return}
+  busy[id]=true;$("save").textContent="Kaydediliyor…";
+  try{await db.collection("puanlar").doc(id).set({...scores[id]});$("save").textContent="Kaydedildi";}
+  catch(e){$("save").textContent="Sunucuya kaydedilemedi; bu tarayıcıda tutuluyor";}
+  busy[id]=false; if(pending[id]){pending[id]=false;persist(id)}
+}
+function setScore(k,n){
+  const id=ITEMS[cur].id; scores[id]={...(scores[id]||{}),[k]:n,zaman:new Date().toISOString()};
+  act=Math.min(KEYS.indexOf(k)+1,KEYS.length-1); drawRub(); drawScale(); persist(id);
+}
+function go(i){cur=(i+ITEMS.length)%ITEMS.length;act=0;drawItem();window.scrollTo({top:0})}
+
+$("rub").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)setScore(b.dataset.k,+b.dataset.n)});
+let noteT;
+$("rub").addEventListener("input",e=>{if(e.target.id!=="note")return;const id=ITEMS[cur].id;scores[id]={...(scores[id]||{}),not:e.target.value,zaman:new Date().toISOString()};clearTimeout(noteT);noteT=setTimeout(()=>persist(id),800)});
+$("scale").addEventListener("click",e=>{const b=e.target.closest(".tick");if(b)go(+b.dataset.i)});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+$("todo").onclick=()=>{for(let d=1;d<=ITEMS.length;d++){const i=(cur+d)%ITEMS.length;if(!isDone(ITEMS[i].id))return go(i)}$("msg").textContent="Tüm raporlar puanlandı."};
+$("copy").onclick=async()=>{
+  const rows=[["rapor_id",...KEYS,"not"].join(",")].concat(ITEMS.map(it=>{const s=scores[it.id]||{};return [it.id,...KEYS.map(k=>s[k]||""),`"${String(s.not||"").replace(/"/g,'""')}"`].join(",")}));
+  try{await navigator.clipboard.writeText(rows.join("\n"));$("msg").textContent="CSV panoya kopyalandı."}catch(e){$("msg").textContent="Kopyalanamadı; puanlar zaten kaydediliyor."}
+};
+document.addEventListener("keydown",e=>{
+  if(!ready||e.target.tagName==="TEXTAREA")return;
+  if(/^[1-5]$/.test(e.key)){setScore(KEYS[act],+e.key);e.preventDefault()}
+  else if(e.key==="ArrowRight")go(cur+1); else if(e.key==="ArrowLeft")go(cur-1);
+});
+
+(async()=>{
+  try{
+    const r=await fetch("veri.json");const d=await r.json();
+    ITEMS=d.items;RUB=d.rubric;KEYS=Object.keys(RUB);
+  }catch(e){$("alert").innerHTML='<div class="k">Veri yüklenemedi. Sayfayı yeniden açın.</div>';return}
+  scores=loadLocal(); ready=true; go(0);
+  try{db=await claude.use("db")}catch(e){db=null}
+  if(!db){$("save").textContent="Sunucu yok: puanlar bu tarayıcıda tutuluyor";return}
+  const t=setTimeout(()=>{$("save").textContent="Sunucuya henüz ulaşılamadı"},10000);
+  db.collection("puanlar").onSnapshot(snap=>{
+    if(!snap.metadata.fromCache)clearTimeout(t);
+    for(const doc of snap.docs){const v=doc.data()||{};const local=scores[doc.id];
+      if(!local||(v.zaman&&(!local.zaman||v.zaman>local.zaman)))scores[doc.id]={...v}}
+    // yerelde olup sunucuda olmayanları gönder
+    for(const id of Object.keys(scores)){if(!snap.docs.some(d=>d.id===id)&&isPart(id))persist(id)}
+    saveLocal(); if(document.activeElement?.id!=="note")drawRub(); drawScale();
+    $("save").textContent=snap.metadata.fromCache?"Önbellekten":"Sunucuyla eşit";
+  },err=>{clearTimeout(t);$("save").textContent="Sunucu bağlantısı kesildi; bu tarayıcıda tutuluyor"});
+})();
+}
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ retrieved at inference time (RAG) makes those explanations more accurate and mor
 LLM's own background knowledge.
 
 > Course project (graduate level). Status: classifier, knowledge base, retrieval, prompts and LLM outputs are done;
-> evaluation is next. See [Status](#status).
+> evaluation is in progress. See [Status](#status).
 
 ```
  TON_IoT flow ──► Random Forest ──► predicted class + confidence + 33 feature values
@@ -33,7 +33,8 @@ LLM's own background knowledge.
 | [`bilgi_tabani/`](bilgi_tabani) | Knowledge base: authoritative sources (A layer), dataset-specific facts (B layer), 10 class cards, feature dictionary |
 | [`data/`](data) | The 20 evaluation flows; how to obtain TON_IoT |
 | [`results/`](results) | Classifier metrics, retrieval logs, generated prompts, LLM outputs |
-| [`docs/`](docs) | Proposal, design decisions, findings |
+| [`docs/`](docs) | Proposal, design decisions, findings, evaluation design |
+| [`eval_page/`](eval_page) | Blinded human-scoring page |
 
 Folder and file names inside `bilgi_tabani/` and some outputs are in Turkish because the scripts look them up by
 name; the knowledge-base content, prompts and class cards are in English.
@@ -47,7 +48,9 @@ name; the knowledge-base content, prompts and class cards are in English.
 | 3 | [`03_class_profiles_B3.py`](src/03_class_profiles_B3.py) — per-class feature profiles from the **training split only** | `bilgi_tabani/B_katmani/B3_sinif_profilleri/` |
 | 4 | [`04_build_rag_prompts.py`](src/04_build_rag_prompts.py) — chunking, MiniLM embeddings, FAISS, prompts for 3 conditions | `results/rag/` |
 | 5 | [`05_run_llm.py`](src/05_run_llm.py) — runs all prompts with an open model on a Colab GPU | `results/llm_Qwen3-8B/` |
-| 6 | evaluation (planned) | |
+| 6 | [`06_auto_metrics.py`](src/06_auto_metrics.py) — automatic, judge-free measures | `results/eval/` |
+| 7 | [`07_llm_judges.py`](src/07_llm_judges.py) — three LLM judges (Prometheus 2, Phi-4, Qwen3-32B), blinded rubric | `results/eval/` |
+| 8 | human scoring on a blinded page ([`eval_page/`](eval_page)) and statistical analysis (planned) | |
 
 The scripts expect a Google Drive folder named `GNIoTS - PROJE` containing `ton_iot.csv` and `bilgi_tabani/`.
 Outside Colab, set `TON_BASE` to a local folder with the same layout.
@@ -116,7 +119,9 @@ Two layers, all sources versioned and cited in [`bilgi_tabani/MANIFEST.csv`](bil
 - [x] Knowledge base (A + B layers), 10 class cards
 - [x] Retrieval index and prompts for 20 flows × 3 conditions
 - [x] LLM outputs: Qwen3-8B, bf16 on an A100 (Colab), temperature 0, 60 reports
-- [ ] Evaluation (correctness, faithfulness to feature values, actionability; paired tests across conditions)
+- [x] Automatic measures ([`docs/evaluation.md`](docs/evaluation.md))
+- [ ] LLM-judge scores (Prometheus 2, Phi-4, Qwen3-32B)
+- [ ] Human scores and paired statistical analysis
 
 ## First look at the LLM outputs
 
@@ -130,7 +135,7 @@ Two layers, all sources versioned and cited in [`bilgi_tabani/MANIFEST.csv`](bil
 | rag | 308 | 3.20 | 2,894 |
 
 In 2 of 20 `norag` reports the model cited a passage `[C2]` that does not exist — a fabrication signal that the
-evaluation will track. Quality, correctness and faithfulness have not been scored yet.
+evaluation tracks. Evaluation design and the first automatic results: [`docs/evaluation.md`](docs/evaluation.md).
 
 ## Requirements
 

@@ -31,3 +31,13 @@ Without per-source quotas, long generic documents dominate retrieval and the cla
 is rarely retrieved. With the quota, card chunks obtain the highest similarity scores (e.g. backdoor: card 0.57,
 ATT&CK 0.44, shared documents 0.35). For some classes the shared-document pool is generic (backdoor only has the
 ransomware guide and NIST SP 800-61r3), which limits what retrieval can add.
+
+## 4. First look at the LLM outputs (automatic measures, see `evaluation.md`)
+
+- Stated feature values were correct in every report and every condition: the model copies values faithfully.
+- Dataset-specific knowledge (testbed tools, TON_IoT facts) appears only with the class card in the prompt: 8/20
+  reports with the full card, 4/20 with retrieval, 0/20 without.
+- In 2/20 `norag` reports the model cited a passage `[C2]` that was never provided.
+- The DDoS hypothesis in section 1 is not confirmed on this small sample: the `norag` reports did not describe the
+  flows as SYN floods. Instead, one `rag` report did, after retrieving an A-layer chunk about SYN floods — general
+  knowledge in the context can override the dataset-specific profile.

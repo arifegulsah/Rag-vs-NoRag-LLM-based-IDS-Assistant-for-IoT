@@ -1,0 +1,17 @@
+Otomatik ölçütler — 2026-12-06 20:41 · 60 rapor
+
+Koşul bazında (…_rapor sütunları: o özelliği en az bir kez gösteren rapor sayısı / 20):
+kosul                    kart norag  rag
+rapor                      20    20   20
+deger_atif_ort            5.4   4.3  4.5
+deger_yanlis_top            0     0    0
+deger_dogruluk            1.0   1.0  1.0
+ip_port_rapor               9    13   12
+atif_ort                 3.35   0.1  3.2
+uydurma_atif_rapor          0     2    0
+veri_farkindaligi_rapor     8     0    4
+yuzde_istatistik_rapor      0     0    1
+ddos_syn_flood            0/2   0/2  1/2
+bolum2_bulundu             20    20   20
+
+Yanlış değer örnekleri:
