@@ -1,0 +1,11 @@
+,tahmin_backdoor,tahmin_ddos,tahmin_dos,tahmin_injection,tahmin_mitm,tahmin_normal,tahmin_password,tahmin_ransomware,tahmin_scanning,tahmin_xss
+gercek_backdoor,392,0,0,0,0,1,0,0,0,0
+gercek_ddos,0,2328,0,17,2,2,1,0,0,24
+gercek_dos,1,2,1220,10,24,0,5,0,22,2
+gercek_injection,0,17,2,3842,7,6,2,0,13,55
+gercek_mitm,0,1,12,2,164,11,5,0,7,5
+gercek_normal,1,0,5,6,15,4696,3,0,0,6
+gercek_password,0,4,5,1,14,0,3008,0,5,12
+gercek_ransomware,0,0,0,3,0,1,0,45,0,1
+gercek_scanning,0,0,28,6,9,0,10,0,842,0
+gercek_xss,0,20,2,63,0,2,7,0,0,1636

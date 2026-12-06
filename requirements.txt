@@ -1,0 +1,15 @@
+# Steps 1-4 (CPU)
+numpy
+pandas
+scikit-learn>=1.4
+joblib
+matplotlib
+sentence-transformers
+faiss-cpu
+# Step 5 (GPU)
+torch
+transformers>=4.51
+accelerate
+bitsandbytes
+# Rebuilding the knowledge base (optional)
+rdflib

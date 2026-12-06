@@ -1,0 +1,50 @@
+TON_IoT - Random Forest - ÇOK SINIFLI - TEST SETİ METRİKLERİ
+Test akış sayısı: 18,660
+
+GENEL
+  accuracy          : 0.973901
+  balanced_accuracy : 0.945856
+  MCC               : 0.968637
+  cohen_kappa       : 0.968635
+  log_loss          : 0.213198
+
+ORTALAMALAR (macro = sınıfların düz ortalaması; micro = TP/FP/FN/TN toplamlarından;
+             weighted = sınıf desteğiyle ağırlıklı ortalama)
+          precision  recall(TPR)       f1      FPR      FNR  TNR(specificity)
+macro      0.947561     0.945856 0.946142 0.002972 0.054144          0.997028
+micro      0.973901     0.973901 0.973901 0.002900 0.026099          0.997100
+weighted   0.974345     0.973901 0.974079 0.003620 0.026099          0.996380
+
+Not: Tek etiketli çok sınıflı görevde micro precision = micro recall = micro F1 = accuracy.
+     macro F1 = sınıf F1'lerinin ortalaması (sklearn tanımı).
+
+SINIF BAZINDA
+            precision  recall(TPR)       f1      FPR      FNR  TNR(specificity)    TP   FP   FN     TN  destek
+backdoor     0.994924     0.997455 0.996188 0.000109 0.002545          0.999891   392    2    1  18265     393
+ddos         0.981450     0.980623 0.981037 0.002702 0.019377          0.997298  2328   44   46  16242    2374
+dos          0.957614     0.948678 0.953125 0.003108 0.051322          0.996892  1220   54   66  17320    1286
+injection    0.972658     0.974138 0.973398 0.007339 0.025862          0.992661  3842  108  102  14608    3944
+mitm         0.697872     0.792271 0.742081 0.003848 0.207729          0.996152   164   71   43  18382     207
+normal       0.995126     0.992392 0.993757 0.001651 0.007608          0.998349  4696   23   36  13905    4732
+password     0.989148     0.986553 0.987849 0.002114 0.013447          0.997886  3008   33   41  15578    3049
+ransomware   1.000000     0.900000 0.947368 0.000000 0.100000          1.000000    45    0    5  18610      50
+scanning     0.947132     0.940782 0.943946 0.002646 0.059218          0.997354   842   47   53  17718     895
+xss          0.939690     0.945665 0.942668 0.006202 0.054335          0.993798  1636  105   94  16825    1730
+
+sklearn classification_report (kontrol)
+              precision    recall  f1-score   support
+
+    backdoor   0.994924  0.997455  0.996188       393
+        ddos   0.981450  0.980623  0.981037      2374
+         dos   0.957614  0.948678  0.953125      1286
+   injection   0.972658  0.974138  0.973398      3944
+        mitm   0.697872  0.792271  0.742081       207
+      normal   0.995126  0.992392  0.993757      4732
+    password   0.989148  0.986553  0.987849      3049
+  ransomware   1.000000  0.900000  0.947368        50
+    scanning   0.947132  0.940782  0.943946       895
+         xss   0.939690  0.945665  0.942668      1730
+
+    accuracy                       0.973901     18660
+   macro avg   0.947561  0.945856  0.946142     18660
+weighted avg   0.974345  0.973901  0.974079     18660

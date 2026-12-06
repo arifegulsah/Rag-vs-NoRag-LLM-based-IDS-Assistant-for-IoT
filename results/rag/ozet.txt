@@ -1,0 +1,48 @@
+RAG dizini + istem üretimi — 2026-12-06 15:19
+Gömme modeli: sentence-transformers/all-MiniLM-L6-v2 · K=6 {'B-card': 2, 'A': 2, 'A-shared': 2} · parça ≤150 kelime, örtüşme 30
+Parça: 1,413  (A=725, A-shared=627, B-card=61) · atılan (kaynakça/link/içindekiler): 26
+Sınıf başına aranabilir parça (kart/A/ortak): backdoor=6/27/221, ddos=6/73/105, dos=7/67/105, injection=6/85/301, mitm=6/57/221, normal=6/0/0, password=6/227/391, ransomware=6/61/221, scanning=6/32/301, xss=6/96/301
+Akış: 20  · istem: 60 (3 koşul)
+
+İstem uzunluğu (kelime, ortalama [min-max]):
+  norag    1111 [1108-1119]
+  kart     1742 [1652-1876]
+  rag      1762 [1626-1903]
+
+RAG'de getirilen parçaların katmanı (pay):
+  katman
+  B-card      0.4
+  A           0.3
+  A-shared    0.3
+
+Akış başına kart parçası sayısı (RAG):
+  akis_id
+  123641_normal        6
+  124025_normal        6
+  137030_password      2
+  147018_password      2
+  1493_backdoor        2
+  15029_backdoor       2
+  153841_ransomware    2
+  157825_ransomware    2
+  172904_scanning      2
+  182376_scanning      2
+  192941_xss           2
+  205998_xss           2
+  31901_ddos           2
+  35576_ddos           2
+  42038_dos            2
+  54407_dos            2
+  68279_injection      2
+  69384_injection      2
+  80084_mitm           2
+  80872_mitm           2
+
+İlk akışın getirdiği parçalar:
+  sorgu: backdoor attack. Network flow with conn_state = REJ (Connection attempt rejected.); src_ip_bytes = 48; src_pkts = 1; src_bytes = 0; duration = 0.007754; dst_bytes = 0; dst_ip_bytes = 40; proto = tcp; dst_pkts = 1; missed_bytes = 0
+  C1 0.570 B-card   Class card: Backdoor (persistence and command-and-control on a compromised host) — 1. What it is
+  C2 0.566 B-card   Class card: Backdoor (persistence and command-and-control on a compromised host) — 4. Profile of this class in the TON_IoT training data
+  C3 0.440 A        T1571 Non-Standard Port — Mitigations — M1031 Network Intrusion Prevention
+  C4 0.437 A        T1095 Non-Application Layer Protocol — Mitigations — M1031 Network Intrusion Prevention
+  C5 0.355 A-shared CISA/FBI/NSA/MS-ISAC, #StopRansomware Guide (2023), p.2
+  C6 0.349 A-shared CISA/FBI/NSA/MS-ISAC, #StopRansomware Guide (2023), p.23 (part 1)

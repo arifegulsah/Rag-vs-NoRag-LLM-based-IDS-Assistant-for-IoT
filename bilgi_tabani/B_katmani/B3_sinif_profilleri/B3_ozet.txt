@@ -1,0 +1,9 @@
+B3 sınıf profilleri — 2026-12-06 17:45
+Eğitim satırı: 74,639 (beklenen 74,639) -> TAMAM
+Test satırı kullanılmadı: 18,660
+Öznitelik: 33 (sayısal 17, kategorik 16)
+
+Sınıf başına eğitim akışı: backdoor 1,573, ddos 9,495, dos 5,146, injection 15,778, mitm 826, normal 18,926, password 12,196, ransomware 198, scanning 3,581, xss 6,920
+
+Ayırt edici kayıt sayısı: 55
+Dosyalar: B3_sinif_profilleri.md, sayisal_profiller.csv, kategorik_profiller.csv, ayirt_edici.csv, B3_ozet.txt

@@ -1,0 +1,72 @@
+﻿sinif,dosya,kaynak,kimlik,surum,lisans,url
+_ortak,_ortak_belgeler/cisa_ddos_2024.txt,CISA/FBI/MS-ISAC,cisa_ddos_2024,"CISA/FBI/MS-ISAC, Understanding and Responding to Distributed Denial-of-Service Attacks (Mart 2024)","TLP:CLEAR, ABD kamu belgesi; kısıtsız dağıtılabilir",https://www.cisa.gov/resources-tools/resources/understanding-and-responding-distributed-denial-service-attacks
+_ortak,_ortak_belgeler/cisa_stopransomware_2023.txt,CISA/FBI/NSA/MS-ISAC,cisa_stopransomware_2023,"CISA/FBI/NSA/MS-ISAC, #StopRansomware Guide (Ekim 2023)","TLP:CLEAR, ABD kamu belgesi; kısıtsız dağıtılabilir",https://www.cisa.gov/stopransomware/ransomware-guide
+_ortak,_ortak_belgeler/nist_sp800-61r3.txt,NIST SP 800-61r3,nist_sp800-61r3,"NIST SP 800-61r3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (Nisan 2025)",ABD'de telif kapsamı dışı (NIST); atıf rica edilir,https://doi.org/10.6028/NIST.SP.800-61r3
+_ortak,_ortak_belgeler/nist_sp800-115.txt,NIST SP 800-115,nist_sp800-115,"NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (Eylül 2008)",ABD'de telif kapsamı dışı (NIST); atıf rica edilir,https://doi.org/10.6028/NIST.SP.800-115
+_ortak,_ortak_belgeler/rfc4987.txt,RFC 4987,rfc4987,"RFC 4987, TCP SYN Flooding Attacks and Common Mitigations (Ağustos 2007)",IETF Trust; değiştirilmeden çoğaltılabilir,https://www.rfc-editor.org/rfc/rfc4987
+_ortak,_ortak_belgeler/rfc2827.txt,RFC 2827 / BCP 38,rfc2827,"RFC 2827 / BCP 38, Network Ingress Filtering (Mayıs 2000)",Internet Society; telif bildirimiyle tamamen çoğaltılabilir,https://www.rfc-editor.org/rfc/rfc2827
+scanning,attack_T1046.md,MITRE ATT&CK,T1046,v20.1 (teknik 3.2),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1046
+scanning,attack_T1595.md,MITRE ATT&CK,T1595,v20.1 (teknik 1.0),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1595
+scanning,attack_T1595.001.md,MITRE ATT&CK,T1595.001,v20.1 (teknik 1.1),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1595/001
+scanning,attack_T1595.002.md,MITRE ATT&CK,T1595.002,v20.1 (teknik 1.0),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1595/002
+scanning,capec_CAPEC-169.md,MITRE CAPEC,CAPEC-169,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/169.html
+scanning,capec_CAPEC-300.md,MITRE CAPEC,CAPEC-300,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/300.html
+scanning,capec_CAPEC-310.md,MITRE CAPEC,CAPEC-310,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/310.html
+dos,attack_T1498.md,MITRE ATT&CK,T1498,v20.1 (teknik 1.2),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1498
+dos,attack_T1498.001.md,MITRE ATT&CK,T1498.001,v20.1 (teknik 1.4),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1498/001
+dos,attack_T1499.md,MITRE ATT&CK,T1499,v20.1 (teknik 1.2),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1499
+dos,attack_T1499.001.md,MITRE ATT&CK,T1499.001,v20.1 (teknik 1.2),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1499/001
+dos,attack_T1499.002.md,MITRE ATT&CK,T1499.002,v20.1 (teknik 1.4),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1499/002
+dos,capec_CAPEC-125.md,MITRE CAPEC,CAPEC-125,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/125.html
+dos,capec_CAPEC-482.md,MITRE CAPEC,CAPEC-482,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/482.html
+dos,capec_CAPEC-469.md,MITRE CAPEC,CAPEC-469,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/469.html
+dos,d3fend.md,MITRE D3FEND,D3-ISVA;D3-ITF,ontoloji kopyası 2026-12-06,D3FEND ToU,https://d3fend.mitre.org
+dos,owasp_Denial_of_Service.md,OWASP Cheat Sheet Series,Denial_of_Service,GitHub 2026-12-06,CC BY-SA 4.0,https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html
+ddos,attack_T1498.md,MITRE ATT&CK,T1498,v20.1 (teknik 1.2),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1498
+ddos,attack_T1498.001.md,MITRE ATT&CK,T1498.001,v20.1 (teknik 1.4),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1498/001
+ddos,attack_T1498.002.md,MITRE ATT&CK,T1498.002,v20.1 (teknik 1.4),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1498/002
+ddos,attack_T1499.md,MITRE ATT&CK,T1499,v20.1 (teknik 1.2),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1499
+ddos,attack_T1499.001.md,MITRE ATT&CK,T1499.001,v20.1 (teknik 1.2),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1499/001
+ddos,attack_T1499.002.md,MITRE ATT&CK,T1499.002,v20.1 (teknik 1.4),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1499/002
+ddos,capec_CAPEC-125.md,MITRE CAPEC,CAPEC-125,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/125.html
+ddos,capec_CAPEC-482.md,MITRE CAPEC,CAPEC-482,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/482.html
+ddos,capec_CAPEC-469.md,MITRE CAPEC,CAPEC-469,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/469.html
+ddos,d3fend.md,MITRE D3FEND,D3-ISVA;D3-ITF,ontoloji kopyası 2026-12-06,D3FEND ToU,https://d3fend.mitre.org
+ddos,owasp_Denial_of_Service.md,OWASP Cheat Sheet Series,Denial_of_Service,GitHub 2026-12-06,CC BY-SA 4.0,https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html
+injection,attack_T1190.md,MITRE ATT&CK,T1190,v20.1 (teknik 2.8),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1190
+injection,capec_CAPEC-66.md,MITRE CAPEC,CAPEC-66,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/66.html
+injection,d3fend.md,MITRE D3FEND,D3-DQSA;D3-ISVA;D3-ITF;D3-PSEP;D3-SAOR,ontoloji kopyası 2026-12-06,D3FEND ToU,https://d3fend.mitre.org
+injection,owasp_SQL_Injection_Prevention.md,OWASP Cheat Sheet Series,SQL_Injection_Prevention,GitHub 2026-12-06,CC BY-SA 4.0,https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+injection,owasp_Injection_Prevention.md,OWASP Cheat Sheet Series,Injection_Prevention,GitHub 2026-12-06,CC BY-SA 4.0,https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
+injection,owasp_Input_Validation.md,OWASP Cheat Sheet Series,Input_Validation,GitHub 2026-12-06,CC BY-SA 4.0,https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
+xss,attack_T1190.md,MITRE ATT&CK,T1190,v20.1 (teknik 2.8),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1190
+xss,capec_CAPEC-63.md,MITRE CAPEC,CAPEC-63,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/63.html
+xss,d3fend.md,MITRE D3FEND,D3-DQSA;D3-ISVA;D3-ITF;D3-PSEP;D3-SAOR,ontoloji kopyası 2026-12-06,D3FEND ToU,https://d3fend.mitre.org
+xss,owasp_Cross_Site_Scripting_Prevention.md,OWASP Cheat Sheet Series,Cross_Site_Scripting_Prevention,GitHub 2026-12-06,CC BY-SA 4.0,https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+xss,owasp_Input_Validation.md,OWASP Cheat Sheet Series,Input_Validation,GitHub 2026-12-06,CC BY-SA 4.0,https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
+password,attack_T1110.md,MITRE ATT&CK,T1110,v20.1 (teknik 2.8),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1110
+password,attack_T1110.001.md,MITRE ATT&CK,T1110.001,v20.1 (teknik 1.7),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1110/001
+password,capec_CAPEC-112.md,MITRE CAPEC,CAPEC-112,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/112.html
+password,capec_CAPEC-49.md,MITRE CAPEC,CAPEC-49,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/49.html
+password,capec_CAPEC-16.md,MITRE CAPEC,CAPEC-16,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/16.html
+password,d3fend.md,MITRE D3FEND,D3-AEM;D3-ANCI;D3-ANET;D3-CCSA;D3-CDP;D3-CH;D3-CR;D3-CRO;D3-CTS;D3-DUC;D3-MFA;D3-OPM;D3-OTP;D3-PR;D3-PWA;D3-RAPA;D3-RIC;D3-SDA;D3-SPP,ontoloji kopyası 2026-12-06,D3FEND ToU,https://d3fend.mitre.org
+password,owasp_Authentication.md,OWASP Cheat Sheet Series,Authentication,GitHub 2026-12-06,CC BY-SA 4.0,https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+password,owasp_Credential_Stuffing_Prevention.md,OWASP Cheat Sheet Series,Credential_Stuffing_Prevention,GitHub 2026-12-06,CC BY-SA 4.0,https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html
+password,owasp_Multifactor_Authentication.md,OWASP Cheat Sheet Series,Multifactor_Authentication,GitHub 2026-12-06,CC BY-SA 4.0,https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
+backdoor,attack_T1547.001.md,MITRE ATT&CK,T1547.001,v20.1 (teknik 2.1),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1547/001
+backdoor,attack_T1571.md,MITRE ATT&CK,T1571,v20.1 (teknik 1.3),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1571
+backdoor,attack_T1095.md,MITRE ATT&CK,T1095,v20.1 (teknik 2.4),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1095
+backdoor,d3fend.md,MITRE D3FEND,D3-CI;D3-CQ;D3-DA;D3-EAL;D3-EDL;D3-EFA;D3-OTF;D3-RC;D3-RPA;D3-SICA,ontoloji kopyası 2026-12-06,D3FEND ToU,https://d3fend.mitre.org
+ransomware,attack_T1486.md,MITRE ATT&CK,T1486,v20.1 (teknik 1.5),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1486
+ransomware,attack_T1490.md,MITRE ATT&CK,T1490,v20.1 (teknik 1.6),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1490
+ransomware,attack_T1210.md,MITRE ATT&CK,T1210,v20.1 (teknik 1.2),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1210
+ransomware,d3fend.md,MITRE D3FEND,D3-CAA;D3-CF;D3-CI;D3-CM;D3-CQ;D3-DF;D3-FA;D3-FE;D3-FEV;D3-FIM;D3-LFP;D3-MBT;D3-PCSV;D3-PSEP;D3-RC;D3-RF;D3-RFAM;D3-SAOR;D3-SFCV;D3-SSC,ontoloji kopyası 2026-12-06,D3FEND ToU,https://d3fend.mitre.org
+mitm,attack_T1557.md,MITRE ATT&CK,T1557,v20.1 (teknik 2.5),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1557
+mitm,attack_T1557.002.md,MITRE ATT&CK,T1557.002,v20.1 (teknik 1.1),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1557/002
+mitm,attack_T1557.003.md,MITRE ATT&CK,T1557.003,v20.1 (teknik 1.1),MITRE ATT&CK ToU,https://attack.mitre.org/techniques/T1557/003
+mitm,capec_CAPEC-94.md,MITRE CAPEC,CAPEC-94,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/94.html
+mitm,capec_CAPEC-158.md,MITRE CAPEC,CAPEC-158,STIX 2.1 (3.9),CAPEC ToU,https://capec.mitre.org/data/definitions/158.html
+mitm,d3fend.md,MITRE D3FEND, D3-APCA;D3-CSPP;D3-NTCD;D3-NTF;D3-NTSA;D3-PHDURA;D3-PMAD;D3-RTSD;D3-UGLPA,ontoloji kopyası 2026-12-06,D3FEND ToU,https://d3fend.mitre.org
+B_katmani,B_katmani/B1_testbed_ve_saldiri_uretimi.md,Moustafa 2021; Booij vd. 2022 (özet),B1,2026-12-06,"kendi özetimiz, sayfa referanslı",https://doi.org/10.1016/j.scs.2021.102994
+ortak_istem,ortak_istem/oznitelik_sozlugu.md,Moustafa 2021 Tablo 1-6; Booij vd. 2022; Zeek conn.log,sozluk,2026-12-06,kendi derlememiz; Zeek BSD,https://github.com/zeek/zeek
+ortak_istem,ortak_istem/oznitelik_sozlugu.csv,aynı + ton_iot.csv değer envanteri,sozluk,2026-12-06,kendi derlememiz,

@@ -1,0 +1,27 @@
+Satır = gerçek sınıf, sütun = tahmin
+
+SAYILAR
+            backdoor  ddos   dos  injection  mitm  normal  password  ransomware  scanning   xss
+backdoor         392     0     0          0     0       1         0           0         0     0
+ddos               0  2328     0         17     2       2         1           0         0    24
+dos                1     2  1220         10    24       0         5           0        22     2
+injection          0    17     2       3842     7       6         2           0        13    55
+mitm               0     1    12          2   164      11         5           0         7     5
+normal             1     0     5          6    15    4696         3           0         0     6
+password           0     4     5          1    14       0      3008           0         5    12
+ransomware         0     0     0          3     0       1         0          45         0     1
+scanning           0     0    28          6     9       0        10           0       842     0
+xss                0    20     2         63     0       2         7           0         0  1636
+
+SATIR YÜZDESİ (%; köşegen = recall)
+            backdoor   ddos    dos  injection   mitm  normal  password  ransomware  scanning    xss
+backdoor       99.75   0.00   0.00       0.00   0.00    0.25      0.00        0.00      0.00   0.00
+ddos            0.00  98.06   0.00       0.72   0.08    0.08      0.04        0.00      0.00   1.01
+dos             0.08   0.16  94.87       0.78   1.87    0.00      0.39        0.00      1.71   0.16
+injection       0.00   0.43   0.05      97.41   0.18    0.15      0.05        0.00      0.33   1.39
+mitm            0.00   0.48   5.80       0.97  79.23    5.31      2.42        0.00      3.38   2.42
+normal          0.02   0.00   0.11       0.13   0.32   99.24      0.06        0.00      0.00   0.13
+password        0.00   0.13   0.16       0.03   0.46    0.00     98.66        0.00      0.16   0.39
+ransomware      0.00   0.00   0.00       6.00   0.00    2.00      0.00       90.00      0.00   2.00
+scanning        0.00   0.00   3.13       0.67   1.01    0.00      1.12        0.00     94.08   0.00
+xss             0.00   1.16   0.12       3.64   0.00    0.12      0.40        0.00      0.00  94.57

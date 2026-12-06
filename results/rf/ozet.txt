@@ -1,0 +1,112 @@
+TON_IoT - Random Forest - ÇOK SINIFLI - ANA RAPOR
+Tarih: 2026-12-06 14:03:34
+
+==============================================================================
+1. VERİ HAZIRLAMA
+==============================================================================
+Ham veri: 211,043 satır, 44 sütun
+Atılan ağ kimlikleri      : ['src_ip', 'src_port', 'dst_ip', 'dst_port']
+Atılan serbest metin      : ['dns_query', 'ssl_subject', 'ssl_issuer', 'http_uri', 'http_user_agent']
+Atılan etiket sızıntısı   : ['label']
+Öznitelik sayısı: 33 (sayısal 17, kategorik 16)
+  Sayısal  : ['duration', 'src_bytes', 'dst_bytes', 'missed_bytes', 'src_pkts', 'src_ip_bytes', 'dst_pkts', 'dst_ip_bytes', 'dns_qclass', 'dns_qtype', 'dns_rcode', 'http_trans_depth', 'http_version', 'http_request_body_len', 'http_response_body_len', 'http_status_code', 'weird_addl']
+  Kategorik: ['proto', 'service', 'conn_state', 'dns_AA', 'dns_RD', 'dns_RA', 'dns_rejected', 'ssl_version', 'ssl_cipher', 'ssl_resumed', 'ssl_established', 'http_method', 'http_orig_mime_types', 'http_resp_mime_types', 'weird_name', 'weird_notice']
+  '-' -> -1 yapılan metin sütunları: ['http_trans_depth', 'http_version', 'weird_addl']
+Tam kopya silindi: 117,367 satır (55.6%) -> kalan 93,676
+Çelişkili satır (aynı vektör, farklı sınıf): 377
+  Çelişkilerin sınıf dağılımı: {'injection': 127, 'ddos': 93, 'xss': 90, 'scanning': 17, 'dos': 16, 'normal': 13, 'ransomware': 12, 'mitm': 6, 'password': 3}
+  Silindi -> kalan 93,299
+
+Sınıf dağılımı (ham -> kopyasız -> çelişkisiz -> eğitim / test):
+               ham  kopyasiz  temiz  egitim   test
+type                                              
+normal       50000     23671  23658   18926   4732
+backdoor     20000      1966   1966    1573    393
+ddos         20000     11962  11869    9495   2374
+dos          20000      6448   6432    5146   1286
+injection    20000     19849  19722   15778   3944
+password     20000     15248  15245   12196   3049
+scanning     20000      4493   4476    3581    895
+ransomware   20000       260    248     198     50
+xss          20000      8740   8650    6920   1730
+mitm          1043      1039   1033     826    207
+TOPLAM      211043     93676  93299   74639  18660
+
+==============================================================================
+2. RANDOM FOREST
+==============================================================================
+  n_estimators        : 200
+  criterion           : gini
+  max_features        : sqrt
+  max_depth           : None
+  min_samples_split   : 2
+  min_samples_leaf    : 1
+  bootstrap           : True
+  oob_score           : True
+  class_weight        : balanced_subsample
+  n_jobs              : -1
+  random_state        : 42
+Eğitim süresi: 17.7 s | Test tahmin süresi: 0.35 s (18.8 µs/akış)
+Ağaç derinliği ort 38.1 (min 31, maks 57); yaprak ort 2,173; düğüm ort 4,344
+
+==============================================================================
+3. KAYIP VE BAŞARI (eğitim / OOB / test)
+==============================================================================
+                 log_loss  accuracy  balanced_acc  macro_f1  weighted_f1      n
+egitim           0.014000  1.000000      1.000000  1.000000     1.000000  74639
+OOB (dogrulama)  0.243087  0.974544      0.952795  0.950077     0.974638  74639
+test             0.213198  0.973901      0.945856  0.946142     0.974079  18660
+
+Not: Random Forest epoch'la eğitilmez; 'kayıp' burada çok sınıflı log loss'tur.
+Eğitim kaybı tam büyüyen ağaçlar yüzünden ~0'a yakındır (ezber göstergesi değildir);
+genelleme kestirimi için OOB ve test satırlarına bakın.
+Aşırı öğrenme farkı (eğitim - test macro F1): 0.0539
+OOB skoru (sklearn oob_score_, accuracy): 0.974544
+Permütasyon önemi süresi: 89.6 s
+
+==============================================================================
+4. TEST ÖZETİ
+==============================================================================
+accuracy 0.973901 | balanced acc 0.945856 | MCC 0.968637 | kappa 0.968635
+
+          precision  recall(TPR)       f1      FPR      FNR  TNR(specificity)
+macro      0.947561     0.945856 0.946142 0.002972 0.054144          0.997028
+micro      0.973901     0.973901 0.973901 0.002900 0.026099          0.997100
+weighted   0.974345     0.973901 0.974079 0.003620 0.026099          0.996380
+
+Sınıf bazında F1 / FPR / FNR:
+                 f1      FPR      FNR  destek
+backdoor   0.996188 0.000109 0.002545     393
+ddos       0.981037 0.002702 0.019377    2374
+dos        0.953125 0.003108 0.051322    1286
+injection  0.973398 0.007339 0.025862    3944
+mitm       0.742081 0.003848 0.207729     207
+normal     0.993757 0.001651 0.007608    4732
+password   0.987849 0.002114 0.013447    3049
+ransomware 0.947368 0.000000 0.100000      50
+scanning   0.943946 0.002646 0.059218     895
+xss        0.942668 0.006202 0.054335    1730
+
+En önemli 10 öznitelik:
+                 MDI  perm_macroF1_ort  perm_macroF1_std
+conn_state   0.11068           0.30193           0.01229
+src_ip_bytes 0.20604           0.18857           0.00216
+src_pkts     0.09783           0.12877           0.00320
+src_bytes    0.09208           0.10226           0.00135
+duration     0.16364           0.06671           0.00325
+dst_bytes    0.07069           0.01818           0.00226
+dst_ip_bytes 0.08784           0.00899           0.00165
+proto        0.01584           0.00837           0.00091
+service      0.03313           0.00813           0.00138
+dns_RA       0.01505           0.00476           0.00031
+
+==============================================================================
+5. ORTAM VE DOSYALAR
+==============================================================================
+Python 3.13.16 | scikit-learn 1.6.1 | pandas 2.2.3 | numpy 2.4.6
+Model dosyası: 25.3 MB | Toplam süre: 123.2 s
+Dosyalar: ozet.txt, metrikler.txt, metrikler_sinif_bazli.csv, metrikler_ortalamalar.csv,
+  kayip_basari.csv, confusion_matrix.{txt,csv,png}, confusion_matrix_satir_yuzde.csv,
+  oznitelik_onemleri.csv, test_tahminleri.csv, bolme_indeksleri.csv,
+  rf_model.joblib, on_isleme.joblib
+Yükleme: rf = joblib.load('rf_model.joblib'); pp = joblib.load('on_isleme.joblib')

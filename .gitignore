@@ -1,0 +1,19 @@
+# Dataset (download from the official source; see data/README.md)
+data/ton_iot.csv
+*.csv.gz
+
+# Large or reproducible artifacts
+*.joblib
+*.npy
+results/rag/parcalar.csv
+results/rag/ornek_istemler/
+
+# Downloaded raw sources for bilgi_tabani/build_A.py (STIX JSON, TTL, PDFs)
+raw/
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.venv/
