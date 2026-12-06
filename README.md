@@ -50,7 +50,7 @@ name; the knowledge-base content, prompts and class cards are in English.
 | 5 | [`05_run_llm.py`](src/05_run_llm.py) — runs all prompts with an open model on a Colab GPU | `results/llm_Qwen3-8B/` |
 | 6 | [`06_auto_metrics.py`](src/06_auto_metrics.py) — automatic, judge-free measures | `results/eval/` |
 | 7 | [`07_llm_judges.py`](src/07_llm_judges.py) — three LLM judges (Prometheus 2, Phi-4, Qwen3-32B), blinded rubric | `results/eval/` |
-| 8 | human scoring on a blinded page ([`eval_page/`](eval_page)) and statistical analysis (planned) | |
+| 8 | [`08_analysis.py`](src/08_analysis.py) — Friedman, Wilcoxon + Holm, rank-biserial, Krippendorff's α; human scores from the blinded page ([`eval_page/`](eval_page)) | `results/eval/analiz.txt` |
 
 The scripts expect a Google Drive folder named `GNIoTS - PROJE` containing `ton_iot.csv` and `bilgi_tabani/`.
 Outside Colab, set `TON_BASE` to a local folder with the same layout.
@@ -120,7 +120,8 @@ Two layers, all sources versioned and cited in [`bilgi_tabani/MANIFEST.csv`](bil
 - [x] Retrieval index and prompts for 20 flows × 3 conditions
 - [x] LLM outputs: Qwen3-8B, bf16 on an A100 (Colab), temperature 0, 60 reports
 - [x] Automatic measures ([`docs/evaluation.md`](docs/evaluation.md))
-- [ ] LLM-judge scores (Prometheus 2, Phi-4, Qwen3-32B)
+- [x] LLM-judge scores (Prometheus 2 7B, Phi-4, Qwen3-32B) and first analysis — judges disagree (α = −0.13); only
+  Prometheus 2 prefers the knowledge-based conditions (grounding, actionability)
 - [ ] Human scores and paired statistical analysis
 
 ## First look at the LLM outputs

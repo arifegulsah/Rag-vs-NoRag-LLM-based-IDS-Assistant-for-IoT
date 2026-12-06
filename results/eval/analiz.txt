@@ -1,0 +1,72 @@
+ANALİZ — koşullar: norag / kart / rag · eşli birim: akış (n = 20)
+
+1) Ortalama puan, Friedman p ve 5 verilen puanların payı (tavan etkisi):
+     puanlayici            olcut  n  ort_norag  ort_kart  ort_rag  friedman_p  tavan_5
+Prometheus-2-7B        R1_attack 20       4.50      4.75     4.45      0.1787     0.57
+Prometheus-2-7B     R2_grounding 20       4.00      4.35     4.65      0.0030     0.40
+Prometheus-2-7B   R3_specificity 20       4.65      4.35     4.50      0.5441     0.68
+Prometheus-2-7B R4_actionability 20       4.30      4.95     4.90      0.0000     0.72
+          Phi-4        R1_attack  8       5.00      5.00     4.75      0.1353     0.92
+          Phi-4     R2_grounding 20       4.70      4.75     4.65      0.7165     0.70
+          Phi-4   R3_specificity 20       4.85      4.80     4.80      0.6065     0.83
+          Phi-4 R4_actionability 20       5.00      5.00     5.00         NaN     1.00
+      Qwen3-32B        R1_attack 20       3.05      3.20     3.00      0.0608     0.02
+      Qwen3-32B     R2_grounding 20       3.65      3.55     3.60      0.7408     0.08
+      Qwen3-32B   R3_specificity 20       3.10      3.00     3.00      0.6065     0.00
+      Qwen3-32B R4_actionability 20       4.55      4.65     4.30      0.1168     0.58
+
+2) İkili karşılaştırmalar (Wilcoxon, Holm düzeltmeli p; r_rb > 0 ilk koşul lehine):
+     puanlayici            olcut karsilastirma  ort_fark   r_rb      p  p_holm
+Prometheus-2-7B        R1_attack  kart - norag      0.25  0.455 0.1317  0.3264
+Prometheus-2-7B        R1_attack   rag - norag     -0.05 -0.091 0.7630  0.7630
+Prometheus-2-7B        R1_attack    rag - kart     -0.30 -0.429 0.1088  0.3264
+Prometheus-2-7B     R2_grounding  kart - norag      0.35  0.778 0.0348  0.0678
+Prometheus-2-7B     R2_grounding   rag - norag      0.65  0.771 0.0070  0.0211
+Prometheus-2-7B     R2_grounding    rag - kart      0.30  0.750 0.0339  0.0678
+Prometheus-2-7B   R3_specificity  kart - norag     -0.30 -0.275 0.3568  1.0000
+Prometheus-2-7B   R3_specificity   rag - norag     -0.15 -0.067 0.8539  1.0000
+Prometheus-2-7B   R3_specificity    rag - kart      0.15  0.200 0.5866  1.0000
+Prometheus-2-7B R4_actionability  kart - norag      0.65  1.000 0.0003  0.0009
+Prometheus-2-7B R4_actionability   rag - norag      0.60  0.857 0.0013  0.0027
+Prometheus-2-7B R4_actionability    rag - kart     -0.05 -0.333 0.5637  0.5637
+          Phi-4        R1_attack  kart - norag      0.00  0.000 1.0000  1.0000
+          Phi-4        R1_attack   rag - norag     -0.25 -1.000 0.5000  1.0000
+          Phi-4        R1_attack    rag - kart     -0.25 -1.000 0.5000  1.0000
+          Phi-4     R2_grounding  kart - norag      0.05  0.143 0.7055  1.0000
+          Phi-4     R2_grounding   rag - norag     -0.05 -0.333 0.5637  1.0000
+          Phi-4     R2_grounding    rag - kart     -0.10 -0.250 0.4795  1.0000
+          Phi-4   R3_specificity  kart - norag     -0.05 -0.143 0.7389  1.0000
+          Phi-4   R3_specificity   rag - norag     -0.05 -0.143 0.7389  1.0000
+          Phi-4   R3_specificity    rag - kart      0.00  0.000 1.0000  1.0000
+          Phi-4 R4_actionability  kart - norag      0.00  0.000 1.0000  1.0000
+          Phi-4 R4_actionability   rag - norag      0.00  0.000 1.0000  1.0000
+          Phi-4 R4_actionability    rag - kart      0.00  0.000 1.0000  1.0000
+      Qwen3-32B        R1_attack  kart - norag      0.15  1.000 0.0833  0.2498
+      Qwen3-32B        R1_attack   rag - norag     -0.05 -1.000 0.3173  0.3173
+      Qwen3-32B        R1_attack    rag - kart     -0.20 -1.000 0.1025  0.2498
+      Qwen3-32B     R2_grounding  kart - norag     -0.10 -0.333 0.4142  1.0000
+      Qwen3-32B     R2_grounding   rag - norag     -0.05 -0.143 0.7055  1.0000
+      Qwen3-32B     R2_grounding    rag - kart      0.05  0.143 0.7055  1.0000
+      Qwen3-32B   R3_specificity  kart - norag     -0.10 -0.250 0.4795  0.9590
+      Qwen3-32B   R3_specificity   rag - norag     -0.10 -1.000 0.1573  0.4719
+      Qwen3-32B   R3_specificity    rag - kart      0.00  0.000 1.0000  1.0000
+      Qwen3-32B R4_actionability  kart - norag      0.10  0.333 0.4142  0.4360
+      Qwen3-32B R4_actionability   rag - norag     -0.25 -0.394 0.2180  0.4360
+      Qwen3-32B R4_actionability    rag - kart     -0.35 -1.000 0.0196  0.0589
+
+Holm düzeltmesinden sonra p < 0,05 olan karşılaştırma: Prometheus-2-7B R2_grounding rag - norag (fark 0.65, r_rb 0.771, p 0.0211); Prometheus-2-7B R4_actionability kart - norag (fark 0.65, r_rb 1.0, p 0.0009); Prometheus-2-7B R4_actionability rag - norag (fark 0.6, r_rb 0.857, p 0.0027)
+
+3) Puanlayıcılar arası uyum (aynı rapor + ölçüt):
+Krippendorff alfa (sıralı), tüm puanlayıcılar: -0.128
+  Prometheus-2-7B – Phi-4: alfa -0.069, Spearman 0.01 (n = 224)
+  Prometheus-2-7B – Qwen3-32B: alfa -0.230, Spearman 0.09 (n = 240)
+  Phi-4 – Qwen3-32B: alfa -0.420, Spearman 0.18 (n = 224)
+
+4) Puan dağılımı (her puanlayıcının verdiği 1-5 puanların payı):
+puan               1     2     3     4     5
+puanlayici                                  
+Prometheus-2-7B  0.0  0.02  0.02  0.37  0.59
+Phi-4            0.0  0.00  0.00  0.14  0.85
+Qwen3-32B        0.0  0.04  0.54  0.25  0.17
+
+Eksik puan: 16 (Friedman/Wilcoxon ilgili akışı o ölçütte dışarıda bırakır)

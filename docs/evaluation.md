@@ -63,7 +63,38 @@ The author scores the same 60 reports on a blinded web page (`eval_page/`, built
 `src/eval/build_scoring_page.py`). The key linking anonymous IDs to conditions is kept out of the repository until
 scoring is finished.
 
-## 3. Analysis (planned)
+### LLM-judge results (`results/eval/analiz.txt`, `src/08_analysis.py`)
+
+Mean scores (1–5) per condition, n = 20 flows:
+
+| Judge | Criterion | norag | card | rag | Friedman p |
+|---|---|---:|---:|---:|---:|
+| Prometheus 2 7B | R1 attack | 4.50 | 4.75 | 4.45 | 0.18 |
+| | R2 grounding | 4.00 | 4.35 | **4.65** | **0.003** |
+| | R3 specificity | 4.65 | 4.35 | 4.50 | 0.54 |
+| | R4 actionability | 4.30 | **4.95** | **4.90** | **<0.001** |
+| Phi-4 | R1–R4 | 4.70–5.00 | 4.75–5.00 | 4.65–5.00 | all > 0.13 |
+| Qwen3-32B | R1 attack | 3.05 | 3.20 | 3.00 | 0.06 |
+| | R2 grounding | 3.65 | 3.55 | 3.60 | 0.74 |
+| | R3 specificity | 3.10 | 3.00 | 3.00 | 0.61 |
+| | R4 actionability | 4.55 | 4.65 | 4.30 | 0.12 |
+
+- Only Prometheus 2 separates the conditions. After Holm correction: R2 grounding `rag` > `norag` (+0.65,
+  r_rb = 0.77, p = 0.021); R4 actionability `card` > `norag` (+0.65, r_rb = 1.0, p < 0.001) and `rag` > `norag`
+  (+0.60, r_rb = 0.86, p = 0.003).
+- Phi-4 gives a 5 in 85% of its scores (R4: 100%) — a ceiling that leaves nothing to compare. 16 of its R1 outputs
+  were cut off before the score, so R1 has only 8 complete flows.
+- Qwen3-32B, from the generator's own family, is the **strictest** judge (54% of scores are 3) and shows no
+  preference for any condition: no sign of same-family favouritism.
+- The judges barely agree: Krippendorff's α (ordinal) = −0.13 over all three; pairwise Spearman 0.01–0.18. Each
+  judge uses the scale differently, and they also rank reports differently.
+
+Interpretation so far: reference-free LLM judging does not give a consistent verdict on this task. Whether
+Prometheus's preference for the knowledge-based conditions reflects real quality is decided by the human scores.
+
+## 3. Analysis
+Implemented in `src/08_analysis.py` (judge part done; the human part runs once `results/eval/insan_puanlari.csv`
+and the key exist):
 - Friedman test across the three conditions per criterion; Wilcoxon signed-rank for pairs (`rag` vs `norag`,
   `kart` vs `norag`, `rag` vs `kart`) with Holm correction; matched-pairs rank-biserial effect sizes.
 - Agreement: Krippendorff's α (ordinal) among the four raters; Spearman correlation of each LLM judge with the human.
