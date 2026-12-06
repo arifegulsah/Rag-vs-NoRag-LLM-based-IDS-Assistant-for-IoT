@@ -8,8 +8,8 @@ and asks it to explain each alert. The research question is whether a curated, s
 retrieved at inference time (RAG) makes those explanations more accurate and more faithful to the data than the
 LLM's own background knowledge.
 
-> Course project (graduate level). Status: classifier, knowledge base, retrieval and prompt generation are done;
-> LLM generation is running; evaluation is next. See [Status](#status).
+> Course project (graduate level). Status: classifier, knowledge base, retrieval, prompts and LLM outputs are done;
+> evaluation is next. See [Status](#status).
 
 ```
  TON_IoT flow ──► Random Forest ──► predicted class + confidence + 33 feature values
@@ -115,8 +115,22 @@ Two layers, all sources versioned and cited in [`bilgi_tabani/MANIFEST.csv`](bil
 - [x] Random Forest + metrics
 - [x] Knowledge base (A + B layers), 10 class cards
 - [x] Retrieval index and prompts for 20 flows × 3 conditions
-- [ ] LLM outputs (Qwen3-8B, 4-bit, temperature 0) — running
+- [x] LLM outputs: Qwen3-8B, bf16 on an A100 (Colab), temperature 0, 60 reports
 - [ ] Evaluation (correctness, faithfulness to feature values, actionability; paired tests across conditions)
+
+## First look at the LLM outputs
+
+60 reports (20 flows × 3 conditions), all with the three requested sections and none truncated
+([`results/llm_Qwen3-8B/`](results/llm_Qwen3-8B)):
+
+| Condition | Mean words | Mean `[C#]` citations | Mean input tokens |
+|---|---:|---:|---:|
+| norag | 285 | 0.10 | 1,889 |
+| card | 322 | 3.35 | 3,004 |
+| rag | 308 | 3.20 | 2,894 |
+
+In 2 of 20 `norag` reports the model cited a passage `[C2]` that does not exist — a fabrication signal that the
+evaluation will track. Quality, correctness and faithfulness have not been scored yet.
 
 ## Requirements
 

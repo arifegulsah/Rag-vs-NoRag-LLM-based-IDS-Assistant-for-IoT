@@ -1,0 +1,12 @@
+LLM yanıtları — 2026-12-06 17:30 · Qwen/Qwen3-8B · torch.bfloat16 · sıcaklık 0
+Yanıt: 60 / 60
+
+Koşul bazında:
+        n  kelime_ort  atif_ort  uc_bolum_pay  kesik  girdi_token_ort  sure_ort
+kosul                                                                          
+kart   20      321.80      3.35           1.0      0           3004.3      7.56
+norag  20      284.90      0.10           1.0      0           1888.8      6.76
+rag    20      308.25      3.20           1.0      0           2893.9      7.44
+
+Not: norag koşulunda [C#] atfı beklenmez; varsa model uydurmuş demektir.
+norag'da atıf yapan yanıt: 2

@@ -41,6 +41,7 @@ models are in scope; XGBoost may be added later.
 - Small embedding model (all-MiniLM-L6-v2, 384 dimensions) and exact FAISS search: the corpus is small (~1,400 chunks).
 
 ## LLM
-- No API key available → open-weight model on a free Colab GPU: Qwen3-8B (Apache 2.0), 4-bit NF4, thinking mode off.
+- No API key available → open-weight model on Colab: Qwen3-8B (Apache 2.0), thinking mode off. The script quantizes
+  to 4-bit NF4 on GPUs under 24 GB (e.g. a free T4); the reported run got an A100 and used bfloat16 without quantization.
 - Greedy decoding (temperature 0), one run per prompt, so outputs are reproducible and conditions differ only in the
   context block.

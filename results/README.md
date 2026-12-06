@@ -21,4 +21,9 @@ All files were produced in Google Colab on 2026-12-06 (Python 3.13, scikit-learn
 - Not committed (reproducible): `parcalar.csv` (chunk texts), `gomme.npy` (embeddings), `ornek_istemler/`
 
 ## `llm_Qwen3-8B/` — LLM outputs (`src/05_run_llm.py`)
-To be added after the generation run.
+Run on 2026-12-06 in Colab on an NVIDIA A100 40 GB, so the model was loaded in **bfloat16 without quantization**
+(the script uses 4-bit NF4 only on GPUs under 24 GB). Greedy decoding, `max_new_tokens=800`, thinking mode off.
+- `yanitlar.jsonl` — one record per prompt: flow ID, true/predicted class, condition, retrieved chunk IDs, token
+  counts, generation time and the report text (`yanit`)
+- `yanitlar.csv` — the same plus word count, number of `[C#]` citations and a three-section check
+- `ozet.txt` — per-condition summary
