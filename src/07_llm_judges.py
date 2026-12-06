@@ -112,6 +112,7 @@ MAKS_YENI    = 512
 TOHUM        = 2026
 
 import os, sys, re, gc, glob, json, time, random, subprocess
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")   # Xet parça önbelleği (~/.cache/huggingface/xet) diski doldurmasın
 import pandas as pd
 
 def proje_klasoru():
@@ -205,6 +206,9 @@ def onbellek_sil(ad):
     yol = os.path.join(hub, "models--" + ad.replace("/", "--"))
     if os.path.isdir(yol):
         shutil.rmtree(yol, ignore_errors=True); print(f"  önbellek silindi: {ad}")
+    xet = os.path.join(os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface")), "xet")
+    if os.path.isdir(xet):
+        shutil.rmtree(xet, ignore_errors=True); print("  Xet parça önbelleği silindi")
 
 if not TEST and not (PROMETHEUS_8X7B and gpu_gb >= 70):
     onbellek_sil("prometheus-eval/prometheus-8x7b-v2.0")      # önceki denemeden kalan ~93 GB
