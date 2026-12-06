@@ -3,8 +3,8 @@
 #  Colab'da TEK HÜCREYE yapıştırıp çalıştırın. GPU gerekir (A100 önerilir; T4'te Qwen3-32B sığmaz, atlanır).
 #
 #  Hakemler (sırayla yüklenir, biri bitince bellekten silinir):
-#    1) Prometheus 2  — rubrikli puanlama için eğitilmiş değerlendirici (Mistral tabanlı).
-#                        GPU >= 35 GB ise 8x7B (4-bit), değilse 7B.
+#    1) Prometheus 2 7B — rubrikli puanlama için eğitilmiş değerlendirici (Mistral tabanlı).
+#                         (8x7B, 40 GB'lık A100'e 4-bit'te bile sığmadı; PROMETHEUS_8X7B=True ile yalnız 80 GB GPU'da)
 #    2) microsoft/phi-4 (14B, MIT)   — farklı aile
 #    3) Qwen/Qwen3-32B (4-bit)       — üreticiyle (Qwen3-8B) aynı aile, daha büyük -> kendi ailesini kayırma kontrolü
 #
@@ -106,6 +106,8 @@ DRIVE_KLASOR = "GNIoTS - PROJE"
 LLM_KLASOR   = "llm_Qwen3-8B"
 HAKEMLER     = None        # None = GPU'ya göre otomatik; ya da ör. ["microsoft/phi-4"]
 PARTI        = 4           # aynı anda değerlendirilen istem sayısı (bellek hatasında 1-2 yapın)
+PROMETHEUS_8X7B = False    # True yalnızca >= 80 GB GPU'da anlamlı
+ONBELLEK_SIL = True        # her hakem bitince indirilen model dosyalarını silip diski boşalt
 MAKS_YENI    = 512
 TOHUM        = 2026
 
@@ -168,7 +170,7 @@ else:
 PARAM_B = {"prometheus-eval/prometheus-7b-v2.0": 7.2, "prometheus-eval/prometheus-8x7b-v2.0": 46.7,
            "microsoft/phi-4": 14.7, "Qwen/Qwen3-32B": 32.8}
 if HAKEMLER is None:
-    prom = "prometheus-eval/prometheus-8x7b-v2.0" if gpu_gb >= 35 else "prometheus-eval/prometheus-7b-v2.0"
+    prom = "prometheus-eval/prometheus-8x7b-v2.0" if (PROMETHEUS_8X7B and gpu_gb >= 70) else "prometheus-eval/prometheus-7b-v2.0"
     HAKEMLER = [prom, "microsoft/phi-4", "Qwen/Qwen3-32B"]
 
 def yukleme_bicimi(ad):
@@ -197,6 +199,16 @@ def puan_al(metin):
     m = re.findall(r"\b([1-5])\b", metin[-40:])
     return (int(m[-1]), "son_rakam") if m else (None, "yok")
 
+import shutil
+def onbellek_sil(ad):
+    hub = os.environ.get("HF_HUB_CACHE") or os.path.join(os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface")), "hub")
+    yol = os.path.join(hub, "models--" + ad.replace("/", "--"))
+    if os.path.isdir(yol):
+        shutil.rmtree(yol, ignore_errors=True); print(f"  önbellek silindi: {ad}")
+
+if not TEST and not (PROMETHEUS_8X7B and gpu_gb >= 70):
+    onbellek_sil("prometheus-eval/prometheus-8x7b-v2.0")      # önceki denemeden kalan ~93 GB
+
 bitti = set()
 if os.path.isfile(HAM):
     bitti = {(d["hakem"], d["akis_id"], d["kosul"], d["olcut"]) for d in map(json.loads, open(HAM, encoding="utf-8"))}
@@ -214,7 +226,7 @@ for ad in HAKEMLER:
         tok.padding_side = "left"
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token
-        yukle = dict(device_map="auto")
+        yukle = dict(device_map={"": 0})                    # tamamı GPU'da; sığmazsa açık bellek hatası verir
         if bicim == "4bit":
             yukle["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                               bnb_4bit_compute_dtype=torch.bfloat16)
@@ -245,6 +257,8 @@ for ad in HAKEMLER:
             print(f"  {n}/{len(kalan)} · {gecen/60:.1f} dk · tahmini kalan {gecen/n*(len(kalan)-n)/60:.1f} dk", flush=True)
     if not TEST:
         del model; gc.collect(); torch.cuda.empty_cache()
+        if ONBELLEK_SIL:
+            onbellek_sil(ad)
 
 # ============================================================================= ÖZET
 df = pd.DataFrame([json.loads(l) for l in open(HAM, encoding="utf-8")])

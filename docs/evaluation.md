@@ -52,7 +52,7 @@ Four criteria, 1–5 each, with a description for every score level (Prometheus 
 ### LLM judges — `src/07_llm_judges.py`
 | Judge | Why |
 |---|---|
-| Prometheus 2 (8x7B on ≥35 GB GPUs, else 7B) | open evaluator trained for rubric-based absolute grading; Mistral-based |
+| Prometheus 2 7B (8x7B did not fit a 40 GB A100 even in 4-bit) | open evaluator trained for rubric-based absolute grading; Mistral-based |
 | microsoft/phi-4 (14B) | a general model from a different family |
 | Qwen/Qwen3-32B (4-bit) | same family as the generator, larger; lets us check for same-family preference |
 
